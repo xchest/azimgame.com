@@ -1,0 +1,224 @@
+/* ==========================================================================
+   AZIM GAMES — Minimalist Full-Bleed Studio Flagship (Supercell × Supergiant)
+   ========================================================================== */
+:root {
+  --bg: #06080d;
+  --panel: #0d111a;
+  --line: rgba(255, 255, 255, 0.11);
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --gold: #f5b433;
+  --dawn: #2dd4bf;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: #fff; text-decoration: none; }
+.wrap { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+.topbar {
+  position: sticky; top: 0; z-index: 60;
+  background: rgba(6, 8, 13, 0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.nav-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 66px;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-weight: 800; font-size: 1.02rem; letter-spacing: 0.14em; text-transform: uppercase;
+}
+.brand img { width: 28px; height: 28px; }
+.nav-links { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+.nav-links a { color: rgba(248, 250, 252, 0.78); font-size: 0.9rem; font-weight: 600; }
+.nav-links a:hover, .nav-links a.active { color: #fff; }
+.menu-toggle {
+  display: none; background: rgba(255,255,255,0.08); border: 1px solid var(--line);
+  color: #fff; border-radius: 8px; padding: 6px 12px; font-weight: 600; cursor: pointer;
+}
+.lang-switch {
+  display: inline-flex; border-radius: 999px; overflow: hidden;
+  border: 1px solid var(--line); background: #0f1420;
+}
+.lang-btn {
+  border: 0; background: transparent; color: var(--muted);
+  padding: 5px 11px; font-size: 0.76rem; font-weight: 700; cursor: pointer;
+}
+.lang-btn.is-active { background: #fff; color: #06080d; }
+
+/* Compact confident studio masthead */
+.studio-mast {
+  padding: 46px 0 38px;
+  text-align: center;
+}
+.studio-mast p {
+  margin: 0;
+  font-size: 0.84rem; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--muted); font-weight: 700;
+}
+.studio-mast h1 {
+  margin: 10px 0 0;
+  font-size: clamp(1.9rem, 3.8vw, 2.9rem);
+  font-weight: 800; letter-spacing: -0.02em; line-height: 1.12;
+}
+
+/* MONUMENTAL FULL-BLEED GAME WORLD BANNERS */
+.world-banner {
+  position: relative;
+  min-height: 76vh;
+  display: flex; align-items: flex-end;
+  padding: 96px 0 64px;
+  background-position: center;
+  background-size: cover;
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+}
+.world-banner.ct {
+  background-image: url("chronotown-splash.jpg");
+  background-position: center 40%;
+}
+.world-banner.ct::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(14, 24, 16, 0.88) 0%, rgba(14, 24, 16, 0.48) 54%, rgba(14, 24, 16, 0.16) 100%),
+              linear-gradient(180deg, transparent 50%, rgba(10, 18, 12, 0.85) 100%);
+}
+.world-banner.div {
+  background-image: url("divergence-hero-cinema.jpg");
+  background-position: center 28%;
+}
+.world-banner.div::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(4, 6, 12, 0.90) 0%, rgba(4, 6, 12, 0.50) 56%, rgba(4, 6, 12, 0.18) 100%),
+              linear-gradient(180deg, transparent 48%, rgba(4, 6, 12, 0.90) 100%);
+}
+.world-inner { position: relative; z-index: 2; max-width: 640px; }
+.world-pill {
+  display: inline-block; padding: 5px 13px; border-radius: 999px;
+  font-size: 0.74rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+  margin-bottom: 14px;
+}
+.world-banner.ct .world-pill {
+  background: rgba(245, 180, 51, 0.2); border: 1px solid rgba(245, 180, 51, 0.6); color: #ffe299;
+}
+.world-banner.div .world-pill {
+  background: rgba(45, 212, 191, 0.16); border: 1px solid rgba(45, 212, 191, 0.55); color: #99f6e4;
+}
+.world-banner.ct h2 {
+  margin: 0 0 12px;
+  font-family: Georgia, "Palatino Linotype", serif;
+  font-size: clamp(2.8rem, 6vw, 4.5rem); line-height: 1.02; color: #fffaf0;
+  text-shadow: 0 6px 28px rgba(0, 0, 0, 0.55);
+}
+.world-banner.div h2 {
+  margin: 0 0 12px;
+  font-size: clamp(2.6rem, 6vw, 4.4rem); font-weight: 800; line-height: 1.02;
+  letter-spacing: 0.2em; text-transform: uppercase; color: #fff;
+  text-shadow: 0 6px 28px rgba(0, 0, 0, 0.65);
+}
+.world-lead {
+  margin: 0 0 26px; font-size: clamp(1.06rem, 1.9vw, 1.28rem); color: rgba(255, 255, 255, 0.9);
+}
+
+.cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.btn-gold {
+  display: inline-flex; align-items: center; gap: 9px;
+  padding: 14px 24px; border-radius: 12px; border: 0;
+  background: linear-gradient(135deg, #f7be42, #d98218); color: #1a1208;
+  font-size: 0.96rem; font-weight: 800; cursor: pointer;
+}
+.btn-cyan {
+  display: inline-flex; align-items: center; gap: 9px;
+  padding: 14px 24px; border-radius: 12px; border: 0;
+  background: var(--dawn); color: #041214;
+  font-size: 0.96rem; font-weight: 800; cursor: pointer;
+}
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 13px 22px; border-radius: 12px;
+  background: rgba(255, 255, 255, 0.10); border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #fff; font-size: 0.95rem; font-weight: 700; backdrop-filter: blur(8px);
+}
+.btn-ghost:hover { background: rgba(255, 255, 255, 0.18); }
+
+.store-row {
+  display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px;
+}
+.store-badge {
+  display: inline-flex; align-items: center; gap: 9px;
+  padding: 8px 14px; border-radius: 10px;
+  background: rgba(8, 10, 14, 0.78); border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #fff; backdrop-filter: blur(8px);
+}
+.store-badge svg { width: 19px; height: 19px; fill: currentColor; flex-shrink: 0; }
+.store-badge small { display: block; font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.78; line-height: 1.1; }
+.store-badge strong { display: block; font-size: 0.92rem; font-weight: 700; line-height: 1.15; }
+
+/* Minimal Clean Studio Footer */
+.mini-footer {
+  border-top: 1px solid var(--line); padding: 34px 0;
+  font-size: 0.85rem; color: var(--muted); background: #04060a;
+}
+.mini-footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+.mini-footer a { color: rgba(248, 250, 252, 0.82); }
+.mini-footer a:hover { color: var(--gold); }
+
+/* Legal subpages */
+.legal-hero { padding: 56px 0 32px; border-bottom: 1px solid var(--line); }
+.legal-hero h1 { margin: 8px 0 10px; font-size: clamp(2rem, 4vw, 2.7rem); }
+.prose-card {
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: 16px; padding: 28px; margin-bottom: 20px;
+}
+.prose-card h2 { margin-top: 0; color: var(--gold); font-size: 1.25rem; }
+.spec-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.spec-table th, .spec-table td {
+  text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere; word-break: break-word; font-size: 0.94rem;
+}
+.spec-table th { width: 34%; color: var(--muted); }
+
+/* Modal */
+.trailer-modal {
+  position: fixed; inset: 0; z-index: 200; display: none;
+  align-items: center; justify-content: center; padding: 20px;
+  background: rgba(2, 4, 8, 0.92); backdrop-filter: blur(12px);
+}
+.trailer-modal.is-open { display: flex; }
+.trailer-modal-dialog {
+  width: 100%; max-width: 980px; background: #070b12;
+  border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 16px; overflow: hidden;
+}
+.trailer-modal-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 18px; border-bottom: 1px solid var(--line);
+}
+.trailer-modal-close {
+  border: 1px solid var(--line); background: transparent; color: #fff;
+  border-radius: 8px; padding: 5px 12px; font-weight: 600; cursor: pointer;
+}
+.trailer-modal video { width: 100%; aspect-ratio: 16 / 9; display: block; background: #000; }
+
+[data-lang="cz"] { display: none; }
+html.lang-cz [data-lang="en"] { display: none; }
+html.lang-cz [data-lang="cz"] { display: revert; }
+
+@media (max-width: 720px) {
+  .menu-toggle { display: inline-flex; }
+  .nav-links {
+    display: none; width: 100%; flex-direction: column; align-items: flex-start;
+    gap: 12px; padding: 14px 0; border-top: 1px solid var(--line);
+  }
+  .nav-links.is-open { display: flex; }
+  .nav-row { flex-wrap: wrap; padding: 8px 0; }
+  .world-banner { min-height: 70vh; padding: 72px 0 46px; }
+}
