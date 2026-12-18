@@ -58,7 +58,7 @@ a { color: #fff; text-decoration: none; }
 
 /* Compact confident studio masthead */
 .studio-mast {
-  padding: 46px 0 38px;
+  padding: 36px 0 28px;
   text-align: center;
 }
 .studio-mast p {
@@ -131,37 +131,41 @@ a { color: #fff; text-decoration: none; }
 
 .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .btn-gold {
-  display: inline-flex; align-items: center; gap: 9px;
-  padding: 14px 24px; border-radius: 12px; border: 0;
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  padding: 13px 22px; border-radius: 12px; border: 0;
   background: linear-gradient(135deg, #f7be42, #d98218); color: #1a1208;
-  font-size: 0.96rem; font-weight: 800; cursor: pointer;
+  font-size: 0.95rem; font-weight: 800; cursor: pointer;
 }
 .btn-cyan {
-  display: inline-flex; align-items: center; gap: 9px;
-  padding: 14px 24px; border-radius: 12px; border: 0;
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  padding: 13px 22px; border-radius: 12px; border: 0;
   background: var(--dawn); color: #041214;
-  font-size: 0.96rem; font-weight: 800; cursor: pointer;
+  font-size: 0.95rem; font-weight: 800; cursor: pointer;
 }
 .btn-ghost {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 13px 22px; border-radius: 12px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 12px 20px; border-radius: 12px;
   background: rgba(255, 255, 255, 0.10); border: 1px solid rgba(255, 255, 255, 0.28);
-  color: #fff; font-size: 0.95rem; font-weight: 700; backdrop-filter: blur(8px);
+  color: #fff; font-size: 0.94rem; font-weight: 700; cursor: pointer; backdrop-filter: blur(8px);
 }
 .btn-ghost:hover { background: rgba(255, 255, 255, 0.18); }
+.world-link {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 16px;
+  font-size: 0.92rem; font-weight: 700; color: rgba(255, 255, 255, 0.86);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.32); padding-bottom: 2px;
+}
+.world-link:hover { color: #fff; border-color: #fff; }
 
-.store-row {
-  display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px;
+.platform-pill {
+  display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  padding: 7px 14px; border-radius: 999px; margin-bottom: 18px;
+  background: rgba(8, 10, 14, 0.76); border: 1px solid rgba(255, 255, 255, 0.22);
+  color: rgba(248, 250, 252, 0.94); font-size: 0.80rem; font-weight: 700;
+  letter-spacing: 0.04em; backdrop-filter: blur(8px);
 }
-.store-badge {
-  display: inline-flex; align-items: center; gap: 9px;
-  padding: 8px 14px; border-radius: 10px;
-  background: rgba(8, 10, 14, 0.78); border: 1px solid rgba(255, 255, 255, 0.24);
-  color: #fff; backdrop-filter: blur(8px);
-}
-.store-badge svg { width: 19px; height: 19px; fill: currentColor; flex-shrink: 0; }
-.store-badge small { display: block; font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.78; line-height: 1.1; }
-.store-badge strong { display: block; font-size: 0.92rem; font-weight: 700; line-height: 1.15; }
+.platform-pill svg { width: 15px; height: 15px; fill: currentColor; flex-shrink: 0; vertical-align: -2px; }
+.platform-pill .p-sep { opacity: 0.45; }
+.platform-pill .p-soon { text-transform: uppercase; letter-spacing: 0.09em; font-size: 0.72rem; opacity: 0.82; }
 
 /* Minimal Clean Studio Footer */
 .mini-footer {
@@ -213,6 +217,7 @@ html.lang-cz [data-lang="en"] { display: none; }
 html.lang-cz [data-lang="cz"] { display: revert; }
 
 @media (max-width: 720px) {
+  .wrap { padding: 0 max(18px, env(safe-area-inset-left)); }
   .menu-toggle { display: inline-flex; }
   .nav-links {
     display: none; width: 100%; flex-direction: column; align-items: flex-start;
@@ -220,5 +225,10 @@ html.lang-cz [data-lang="cz"] { display: revert; }
   }
   .nav-links.is-open { display: flex; }
   .nav-row { flex-wrap: wrap; padding: 8px 0; }
-  .world-banner { min-height: 70vh; padding: 72px 0 46px; }
+  .studio-mast { padding: 18px 0 16px; }
+  .studio-mast h1 { font-size: 1.6rem; }
+  .world-banner { min-height: 56vh; padding: 42px 0 34px; }
+  .world-banner.div { background-image: url("divergence-hero-mobile.jpg"); background-position: center 22%; }
+  .cta-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .btn-gold, .btn-cyan, .btn-ghost { width: 100%; padding: 12px 12px; font-size: 0.88rem; }
 }
