@@ -88,7 +88,7 @@ a { color: #fff; text-decoration: none; }
   background-position: center 40%;
 }
 .world-banner.ct::after {
-  content: ""; position: absolute; inset: 0;
+  content: ""; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(90deg, rgba(14, 24, 16, 0.88) 0%, rgba(14, 24, 16, 0.48) 54%, rgba(14, 24, 16, 0.16) 100%),
               linear-gradient(180deg, transparent 50%, rgba(10, 18, 12, 0.85) 100%);
 }
@@ -97,7 +97,7 @@ a { color: #fff; text-decoration: none; }
   background-position: center 28%;
 }
 .world-banner.div::after {
-  content: ""; position: absolute; inset: 0;
+  content: ""; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(90deg, rgba(4, 6, 12, 0.90) 0%, rgba(4, 6, 12, 0.50) 56%, rgba(4, 6, 12, 0.18) 100%),
               linear-gradient(180deg, transparent 48%, rgba(4, 6, 12, 0.90) 100%);
 }
@@ -149,12 +149,16 @@ a { color: #fff; text-decoration: none; }
   color: #fff; font-size: 0.94rem; font-weight: 700; cursor: pointer; backdrop-filter: blur(8px);
 }
 .btn-ghost:hover { background: rgba(255, 255, 255, 0.18); }
+.world-banner h2 a { color: inherit; text-decoration: none; }
+.world-banner h2 a:hover { opacity: 0.9; }
 .world-link {
-  display: inline-flex; align-items: center; gap: 6px; margin-top: 16px;
-  font-size: 0.92rem; font-weight: 700; color: rgba(255, 255, 255, 0.86);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.32); padding-bottom: 2px;
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 18px;
+  padding: 10px 18px; border-radius: 10px;
+  font-size: 0.92rem; font-weight: 700; color: #fff;
+  background: rgba(255, 255, 255, 0.10); border: 1px solid rgba(255, 255, 255, 0.30);
+  backdrop-filter: blur(8px); transition: background 0.15s ease, border-color 0.15s ease;
 }
-.world-link:hover { color: #fff; border-color: #fff; }
+.world-link:hover { color: #fff; background: rgba(255, 255, 255, 0.20); border-color: rgba(255, 255, 255, 0.55); }
 
 .platform-pill {
   display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px;
@@ -211,6 +215,8 @@ a { color: #fff; text-decoration: none; }
   border-radius: 8px; padding: 5px 12px; font-weight: 600; cursor: pointer;
 }
 .trailer-modal video { width: 100%; aspect-ratio: 16 / 9; display: block; background: #000; }
+.img-modal-body { padding: 0; background: #000; }
+.img-modal-body img { width: 100%; height: auto; max-height: 78vh; object-fit: contain; display: block; margin: 0 auto; }
 
 [data-lang="cz"] { display: none; }
 html.lang-cz [data-lang="en"] { display: none; }
